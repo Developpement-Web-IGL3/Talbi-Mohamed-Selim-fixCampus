@@ -22,8 +22,8 @@ export class AppComponent implements OnInit {
     ),
     { initialValue: this.router.url }
   );
-  // The sidebar is hidden on the login page
-  readonly showShell = computed(() => !this.url().startsWith('/login'));
+  // Auth pages use a centered layout without the app navigation.
+  readonly showShell = computed(() => !['/login', '/register'].some((path) => this.url().startsWith(path)));
 
   ngOnInit(): void {
     if (this.auth.token()) {

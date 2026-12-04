@@ -4,6 +4,7 @@ WORKDIR /app
 COPY package*.json ./
 RUN npm install --omit=dev && npm cache clean --force
 COPY src ./src
+COPY scripts ./scripts
 USER node
 EXPOSE 5000
 CMD ["npm", "start"]
