@@ -1,8 +1,8 @@
 import { pool } from '../db.js';
 import { HttpError } from '../utils/http-error.js';
+import { toId } from '../utils/to-id.js';
 
 const fields = 'id, name, building, floor, equipment_type AS "equipmentType"';
-const idValue = (value) => /^\d+$/.test(String(value)) && Number(value) > 0 ? Number(value) : null;
 function validate(input, partial = false) {
   if (!input || typeof input !== 'object' || Array.isArray(input)) throw new HttpError('A JSON object is required', 400);
   const result = {};
@@ -23,7 +23,7 @@ function validate(input, partial = false) {
 }
 export async function listRooms() { const result = await pool.query(`SELECT ${fields} FROM rooms ORDER BY building, floor, name`); return result.rows; }
 export async function getRoom(id) {
-  const roomId = idValue(id); if (!roomId) throw new HttpError('Room id must be a positive integer', 400);
+  const roomId = toId(id); if (!roomId) throw new HttpError('Room id must be a positive integer', 400);
   const result = await pool.query(`SELECT ${fields} FROM rooms WHERE id=$1`, [roomId]);
   if (!result.rowCount) throw new HttpError('Room not found', 404);
   return result.rows[0];

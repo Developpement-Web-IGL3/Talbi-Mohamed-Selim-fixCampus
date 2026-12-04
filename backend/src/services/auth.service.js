@@ -19,15 +19,6 @@ function normalizeEmail(email) {
   return normalizedEmail;
 }
 
-function getJwtSecret() {
-  const secret = process.env.JWT_SECRET;
-  if (!secret || secret.length < 32) {
-    throw new HttpError('JWT_SECRET must be configured with at least 32 characters', 500);
-  }
-
-  return secret;
-}
-
 function toPublicUser(row) {
   return {
     id: Number(row.id),
@@ -38,7 +29,7 @@ function toPublicUser(row) {
 }
 
 function createToken(user) {
-  return jwt.sign({}, getJwtSecret(), {
+  return jwt.sign({}, process.env.JWT_SECRET, {
     algorithm: 'HS256',
     subject: String(user.id),
     expiresIn: process.env.JWT_EXPIRES_IN || '1h'
@@ -65,7 +56,6 @@ function validatePassword(password) {
 }
 
 export async function registerUser(input = {}) {
-  getJwtSecret();
   const data = input && typeof input === 'object' ? input : {};
   const name = validateName(data.name);
   const email = normalizeEmail(data.email);
@@ -97,7 +87,6 @@ export async function registerUser(input = {}) {
 }
 
 export async function loginUser(input = {}) {
-  getJwtSecret();
   const data = input && typeof input === 'object' ? input : {};
   const email = normalizeEmail(data.email);
   if (typeof data.password !== 'string' || data.password.length === 0) {
@@ -118,11 +107,10 @@ export async function loginUser(input = {}) {
 }
 
 export async function getCurrentUser(token) {
-  const secret = getJwtSecret();
   let payload;
 
   try {
-    payload = jwt.verify(token, secret, { algorithms: ['HS256'] });
+    payload = jwt.verify(token, process.env.JWT_SECRET, { algorithms: ['HS256'] });
   } catch {
     throw new HttpError('Bearer token is invalid or expired', 401);
   }

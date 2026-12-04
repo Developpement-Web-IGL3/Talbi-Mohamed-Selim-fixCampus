@@ -1,79 +1,74 @@
 # FixIt Campus
 
-Campus fault and maintenance management app: students and staff report faults, technicians handle tickets, the admin manages rooms, users and statistics.
+Campus fault and maintenance management app: students and staff report faults, technicians handle tickets, the admin manages rooms and statistics.
 
-## Prerequisites
-- Docker Desktop with Docker Compose
-- Git
+## Run with Docker
 
-## Run
+Requires Docker Desktop and Git.
 
 ```powershell
 Copy-Item .env.example .env
-docker compose up --build
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 ```
 
-## URLs
-- App: http://localhost:4200
-- Swagger: http://localhost:5000/swagger
-
-## Swagger screenshot
-Add a screenshot to `docs/` when the API is running.
-
-## Structure
-- frontend/ : Angular 19/20 (standalone)
-- backend/ : Node/Express + Swagger + PostgreSQL
-- docs/ : DB schema, screenshots, design
-- rapport/ : PDF report
-- presentation/ : defense slides
-- .agents/skills/ : AI agent skills (OpenAI Codex)
-- AGENTS.md : instructions for the AI agent
-
-## Sources
-Project documentation and implementation notes can be added here.
-
-## Start the complete stack
+Paste the printed value after `JWT_SECRET=` in `.env` (the API refuses to start with a secret shorter than 32 characters), then:
 
 ```powershell
-Copy-Item .env.example .env
 docker compose up --build
 ```
 
-The first build downloads container images and JavaScript dependencies. Stop with `Ctrl+C`; `docker compose down` removes containers while retaining the PostgreSQL volume. `docker compose down -v` also deletes database data.
+| Service | Address |
+| --- | --- |
+| App | http://localhost:4200 |
+| API | http://localhost:5000/api |
+| Swagger | http://localhost:5000/swagger |
+| Health check | http://localhost:5000/api/health |
 
-## Services
+`docker compose down` stops the stack and keeps the database. `docker compose down -v` also deletes the database, so `backend/db/init.sql` runs again on the next start.
 
-| Service | Local address | Purpose |
-| --- | --- | --- |
-| Frontend | http://localhost:4200 | Angular campus page and service status |
-| API | http://localhost:5000/api | Express API overview |
-| Swagger | http://localhost:5000/swagger | Interactive API documentation |
-| Health check | http://localhost:5000/api/health | API and database readiness |
-| PostgreSQL | Internal Docker network | Persistent relational database |
+## Demo accounts
 
-The API creates the initial `rooms`, `tickets`, and `interventions` tables at startup. This setup currently includes readiness and API overview endpoints; resource CRUD and authentication are future application features.
+Created by `backend/db/init.sql`. Password for all three: `CampusDemo123!`
+
+| Role | Email |
+| --- | --- |
+| Admin | admin@fixit-campus.test |
+| Technician | technician@fixit-campus.test |
+| Member | member@fixit-campus.test |
+
+`backend/db/mock-data.sql` adds 3 more technicians, 8 members, 11 rooms, 28 tickets and 10 interventions (same password). It loads automatically on a fresh database. To add it to an existing one (run once, or the tickets are duplicated):
+
+```powershell
+Get-Content backend/db/mock-data.sql | docker compose exec -T db psql -U fixit -d fixitcampus
+```
+
+## API smoke test
+
+With the stack running:
+
+```powershell
+docker compose exec api node scripts/api-smoke-test.js
+```
 
 ## Local development without Docker
 
-Start PostgreSQL and configure `.env`, then in separate terminals:
+Start PostgreSQL, run `backend/db/init.sql` on it, copy `.env` into `backend/` (the API reads it from its own folder) and set `DB_HOST=localhost` there. Then, in two terminals:
 
 ```powershell
-cd backend
-npm install
-npm run dev
+cd backend; npm install; npm run dev
 ```
 
 ```powershell
-cd frontend
-npm install
-npm start
+cd frontend; npm install; npm start
 ```
 
-The Angular development server uses `frontend/proxy.conf.json` to forward `/api` requests to `http://localhost:5000`.
+The Angular dev server forwards `/api` to `http://localhost:5000` through `frontend/proxy.conf.json`.
 
-## Docker files at a glance
+## Structure
 
-- `frontend/Dockerfile`: builds Angular with Node and serves it using Nginx.
-- `backend/Dockerfile`: installs production dependencies and runs Express as the unprivileged `node` user.
-- `docker-compose.yml`: starts PostgreSQL, waits for database/API health, and publishes app ports.
-- `.env.example`: configuration template. Copy it to `.env`; do not commit `.env`.
+- `frontend/`: Angular 20 (standalone components), served by Nginx in Docker
+- `backend/`: Node/Express API with Swagger; `backend/db/init.sql` holds the schema and seed data
+- `docs/`: backlog, API notes, design system
+- `rapport/`: report
+- `presentation/`: defense slides
+- `.agents/skills/`, `AGENTS.md`: instructions for the AI coding agent

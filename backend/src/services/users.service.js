@@ -1,12 +1,12 @@
 import { pool } from '../db.js';
 import { HttpError } from '../utils/http-error.js';
+import { toId } from '../utils/to-id.js';
 
 const roles = ['member', 'technician', 'admin'];
 const fields = 'id, name, email, role, created_at AS "createdAt"';
-const idValue = (value) => /^\d+$/.test(String(value)) && Number(value) > 0 ? Number(value) : null;
 export async function listUsers() { const result = await pool.query(`SELECT ${fields} FROM users ORDER BY name, id`); return result.rows; }
 export async function getUser(id) {
-  const userId = idValue(id); if (!userId) throw new HttpError('User id must be a positive integer', 400);
+  const userId = toId(id); if (!userId) throw new HttpError('User id must be a positive integer', 400);
   const result = await pool.query(`SELECT ${fields} FROM users WHERE id=$1`, [userId]);
   if (!result.rowCount) throw new HttpError('User not found', 404);
   return result.rows[0];

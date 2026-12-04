@@ -3,14 +3,16 @@
     <svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
     All tickets
   </a>
-  @if (error()) { <p class="error-message" role="alert">{{ error() }}</p> }
   @if (ticket(); as item) {
     <article class="detail-layout">
       <div class="detail-main">
         <header class="detail-header">
           <p class="eyebrow">Ticket #{{ item.id }}</p>
           <h1>{{ item.title }}</h1>
-          <div class="badge-row"><app-status-badge [status]="item.status" /><app-priority-badge [priority]="item.priority" /></div>
+          <div class="badge-row">
+            <app-status-badge [status]="item.status" />
+            <app-priority-badge [priority]="item.priority" />
+          </div>
         </header>
         <section class="detail-panel">
           <h2 class="panel-title">Description</h2>
@@ -22,23 +24,32 @@
         <section class="detail-panel">
           <h2 class="panel-title">Details</h2>
           <dl class="ticket-fields">
-            <div><dt>Room</dt><dd>{{ item.roomId ?? 'Not set' }}</dd></div>
-            <div><dt>Created</dt><dd>{{ item.createdAt | timeAgo }}</dd></div>
-            <div><dt>Author</dt><dd>{{ item.authorId }}</dd></div>
-            <div><dt>Technician</dt><dd>{{ item.technicianId ?? 'Unassigned' }}</dd></div>
+            <div>
+              <dt>Room</dt>
+              <dd>
+                @if (item.roomId) { <a [routerLink]="['/salles', item.roomId, 'tickets']">{{ item.roomName }}</a> }
+                @else { Not set }
+              </dd>
+            </div>
+            <div><dt>Created</dt><dd [title]="item.createdAt | date: 'medium'">{{ item.createdAt | timeAgo }}</dd></div>
+            <div><dt>Author</dt><dd>{{ item.authorName }}</dd></div>
+            <div><dt>Technician</dt><dd>{{ item.technicianName ?? 'Unassigned' }}</dd></div>
           </dl>
         </section>
         <div class="action-row">
-          @if (auth.currentUser()?.role === 'technician' || auth.currentUser()?.role === 'admin') {
-            @if (item.status === 'open') { <button class="primary-button" type="button" (click)="takeCharge()">Take charge</button> }
-            @else if (nextStatus(); as status) { <button class="primary-button" type="button" (click)="changeStatus()">Mark {{ status === 'in_progress' ? 'in progress' : status }}</button> }
+          @if (isStaff() && nextStatus()) {
+            <button class="primary-button" type="button" [disabled]="busy()" (click)="changeStatus()">{{ nextStatusLabel() }}</button>
           }
           @if (canEdit()) {
             <a class="secondary-button" [routerLink]="['/tickets', item.id, 'edit']">Edit</a>
-            <button class="text-button danger-button" type="button" (click)="delete()">Delete</button>
+            <button class="text-button danger-button" type="button" [disabled]="busy()" (click)="delete()">Delete</button>
           }
         </div>
       </aside>
     </article>
-  } @else if (!error()) { <p class="quiet-message">Loading ticket…</p> }
+  } @else if (loadFailed()) {
+    <p class="error-message" role="alert">Ticket could not be loaded.</p>
+  } @else {
+    <p class="quiet-message">Loading ticket…</p>
+  }
 </section>

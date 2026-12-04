@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { computed, inject, Injectable, signal } from '@angular/core';
+import { inject, Injectable, signal } from '@angular/core';
 import { Observable, of, tap, map } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { User } from '../../models/user.model';
@@ -25,7 +25,6 @@ export class AuthService {
 
   readonly token = signal<string | null>(this.readToken());
   readonly currentUser = signal<User | null>(null);
-  readonly isAuthenticated = computed(() => this.currentUser() !== null);
   readonly errorMessage = signal<string | null>(null);
 
   login(credentials: LoginCredentials): Observable<AuthResponse> {

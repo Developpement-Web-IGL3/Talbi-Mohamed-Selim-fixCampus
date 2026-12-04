@@ -15,7 +15,7 @@ Principle: a modern, light and airy product UI (think Linear / Vercel dashboards
 - Accent --accent #5b5bd6 (hover #4b4bc6), tint #eeeefd. Only one accent color.
 - Status (pill = tinted background + dark text + dot): open sky, in progress amber, resolved emerald, closed slate
 - Priority: low slate, medium sky, high orange, critical rose. Tickets show it as a colored bar on the left edge.
-- Dark mode follows prefers-color-scheme with its own token values.
+- Dark mode has its own token values (`:root[data-theme="dark"]`). It starts from the system setting; the header button switches it and the choice is saved.
 
 ## Typography
 - Inter if installed, otherwise Segoe UI Variable / system-ui (no external font download).

@@ -1,4 +1,6 @@
 import { Router } from 'express';
+import { asyncHandler } from '../middleware/async-handler.js';
+import { requireAuth } from '../middleware/require-auth.js';
 import { getMe, login, register } from '../controllers/auth.controller.js';
 
 export const authRoutes = Router();
@@ -26,7 +28,7 @@ export const authRoutes = Router();
  *       409: { description: Email is already registered. }
  *       500: { description: Server error. }
  */
-authRoutes.post('/register', register);
+authRoutes.post('/register', asyncHandler(register));
 
 /**
  * @openapi
@@ -49,7 +51,7 @@ authRoutes.post('/register', register);
  *       401: { description: Email or password is incorrect. }
  *       500: { description: Server error. }
  */
-authRoutes.post('/login', login);
+authRoutes.post('/login', asyncHandler(login));
 
 /**
  * @openapi
@@ -63,4 +65,4 @@ authRoutes.post('/login', login);
  *       401: { description: Bearer token is missing, invalid, expired, or no longer belongs to a user. }
  *       500: { description: Server error. }
  */
-authRoutes.get('/me', getMe);
+authRoutes.get('/me', requireAuth, getMe);

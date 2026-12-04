@@ -1,19 +1,70 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { AuthService } from '../auth/auth.service';
 import { Room } from '../../models/room.model';
-import { RoomInput, RoomService } from './room.service';
+import { AuthService } from '../auth/auth.service';
+import { RoomService } from './room.service';
 
-@Component({ selector: 'app-room-list', standalone: true, imports: [ReactiveFormsModule, RouterLink], templateUrl: './room-list.component.html', styleUrl: './room-pages.component.css' })
+@Component({
+  selector: 'app-room-list',
+  standalone: true,
+  imports: [ReactiveFormsModule, RouterLink],
+  templateUrl: './room-list.component.html',
+  styleUrl: './room-pages.component.css'
+})
 export class RoomListComponent implements OnInit {
-  private readonly api = inject(RoomService); private readonly fb = inject(FormBuilder); readonly auth = inject(AuthService);
-  rooms: Room[] = []; editingId: number | null = null; error = ''; showForm = false;
-  readonly form = this.fb.group({ name: ['', Validators.required], building: ['', Validators.required], floor: [0, Validators.required], equipmentType: ['', Validators.required] });
-  ngOnInit(): void { this.load(); }
-  load(): void { this.api.getAll().subscribe({ next: rooms => this.rooms = rooms, error: () => this.error = 'Rooms could not be loaded.' }); }
-  edit(room: Room): void { this.editingId = room.id; this.showForm = true; this.form.patchValue(room); }
-  save(): void { this.form.markAllAsTouched(); if (this.form.invalid) return; const value = this.form.getRawValue() as RoomInput; const request = this.editingId ? this.api.update(this.editingId, value) : this.api.create(value); request.subscribe({ next: () => { this.cancel(); this.load(); }, error: () => this.error = 'Room could not be saved.' }); }
-  remove(id: number): void { this.api.delete(id).subscribe({ next: () => this.rooms = this.rooms.filter(room => room.id !== id), error: () => this.error = 'Room could not be deleted.' }); }
-  cancel(): void { this.showForm = false; this.editingId = null; this.form.reset({ name: '', building: '', floor: 0, equipmentType: '' }); }
+  private readonly api = inject(RoomService);
+  private readonly fb = inject(FormBuilder);
+  readonly auth = inject(AuthService);
+
+  readonly rooms = signal<Room[] | null>(null);
+  readonly showForm = signal(false);
+  editingId: number | null = null;
+  readonly form = this.fb.nonNullable.group({
+    name: ['', Validators.required],
+    building: ['', Validators.required],
+    floor: [0, [Validators.required, Validators.min(0)]],
+    equipmentType: ['', Validators.required]
+  });
+
+  ngOnInit(): void {
+    this.load();
+  }
+
+  load(): void {
+    this.api.getAll().subscribe((rooms) => this.rooms.set(rooms));
+  }
+
+  add(): void {
+    this.cancel();
+    this.showForm.set(true);
+  }
+
+  edit(room: Room): void {
+    this.editingId = room.id;
+    this.form.patchValue(room);
+    this.showForm.set(true);
+  }
+
+  save(): void {
+    this.form.markAllAsTouched();
+    if (this.form.invalid) return;
+    const room = this.form.getRawValue();
+    const request = this.editingId ? this.api.update(this.editingId, room) : this.api.create(room);
+    request.subscribe(() => {
+      this.cancel();
+      this.load();
+    });
+  }
+
+  remove(room: Room): void {
+    if (!confirm(`Delete ${room.name}?`)) return;
+    this.api.delete(room.id).subscribe(() => this.rooms.update((rooms) => rooms?.filter((r) => r.id !== room.id) ?? null));
+  }
+
+  cancel(): void {
+    this.showForm.set(false);
+    this.editingId = null;
+    this.form.reset();
+  }
 }

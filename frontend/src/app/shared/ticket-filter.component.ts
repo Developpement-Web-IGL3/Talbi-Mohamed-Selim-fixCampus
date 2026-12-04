@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { Room } from '../models/room.model';
 import { TicketFilters, TicketPriority, TicketStatus } from '../models/ticket.types';
 
@@ -8,20 +8,13 @@ import { TicketFilters, TicketPriority, TicketStatus } from '../models/ticket.ty
   templateUrl: './ticket-filter.component.html',
   styleUrl: './ticket-filter.component.css'
 })
-export class TicketFilterComponent implements OnChanges {
+export class TicketFilterComponent {
   @Input() rooms: Room[] = [];
-  @Input() filters: TicketFilters = {};
   @Output() filtersChanged = new EventEmitter<TicketFilters>();
 
   statusValue = '';
   priorityValue = '';
   roomValue = '';
-
-  ngOnChanges(): void {
-    this.statusValue = this.filters.status ?? '';
-    this.priorityValue = this.filters.priority ?? '';
-    this.roomValue = this.filters.roomId?.toString() ?? '';
-  }
 
   updateStatus(value: string): void {
     this.statusValue = value;
