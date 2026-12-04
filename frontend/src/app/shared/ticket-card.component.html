@@ -1,9 +1,10 @@
 <article class="ticket-card" [attr.data-priority]="ticket.priority">
-  <button class="ticket-card__action" type="button" (click)="selected.emit(ticket)">
+  <a class="ticket-card__action" [routerLink]="['/tickets', ticket.id]">
     <span class="ticket-card__heading">
       <span class="ticket-card__meta">
         <span class="ticket-card__id">#{{ ticket.id }}</span>
         <span class="ticket-card__time">{{ ticket.createdAt | timeAgo }}</span>
+        @if (ticket.roomName) { <span class="ticket-card__time">{{ ticket.roomName }}</span> }
       </span>
       <span class="ticket-card__title">{{ ticket.title }}</span>
       <span class="ticket-card__description">{{ ticket.description }}</span>
@@ -12,5 +13,5 @@
       <app-status-badge [status]="ticket.status" />
       <app-priority-badge [priority]="ticket.priority" />
     </span>
-  </button>
+  </a>
 </article>

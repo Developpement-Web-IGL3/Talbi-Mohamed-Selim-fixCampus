@@ -108,46 +108,45 @@
   --transition-normal: 200ms ease;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --bg: #0d0f14;
-    --bg-secondary: #1a1e28;
-    --surface: #14171f;
-    --surface-muted: #191d27;
-    --text: #e8eaf0;
-    --text-secondary: #a0a7b8;
-    --text-tertiary: #747c8f;
-    --border: #2e3442;
-    --border-subtle: #222733;
-    --accent: #8b8bf0;
-    --accent-hover: #a0a0f5;
-    --accent-contrast: #0d0f14;
-    --accent-tint: #1f2142;
-    --accent-text: #a9a9f7;
-    --focus-ring-color: rgba(139, 139, 240, 0.35);
-    --open: #7dd3fc;
-    --open-tint: #0c2a3d;
-    --in-progress: #fcd34d;
-    --in-progress-tint: #35260f;
-    --resolved: #6ee7b7;
-    --resolved-tint: #0f2e22;
-    --closed: #a0a7b8;
-    --closed-tint: #20252f;
-    --priority-low: #a0a7b8;
-    --priority-low-tint: #20252f;
-    --priority-medium: #7dd3fc;
-    --priority-medium-tint: #0c2a3d;
-    --priority-high: #fdba74;
-    --priority-high-tint: #3a210f;
-    --priority-critical: #fda4af;
-    --priority-critical-tint: #3b1520;
-    --danger: #fda4af;
-    --danger-tint: #3b1520;
-    --shadow-card: none;
-    --shadow-hover: 0 6px 18px rgba(0, 0, 0, 0.35);
-    --shadow-button: none;
-  }
+/* index.html sets data-theme before the app loads: the saved choice, else the system setting. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0d0f14;
+  --bg-secondary: #1a1e28;
+  --surface: #14171f;
+  --surface-muted: #191d27;
+  --text: #e8eaf0;
+  --text-secondary: #a0a7b8;
+  --text-tertiary: #747c8f;
+  --border: #2e3442;
+  --border-subtle: #222733;
+  --accent: #8b8bf0;
+  --accent-hover: #a0a0f5;
+  --accent-contrast: #0d0f14;
+  --accent-tint: #1f2142;
+  --accent-text: #a9a9f7;
+  --focus-ring-color: rgba(139, 139, 240, 0.35);
+  --open: #7dd3fc;
+  --open-tint: #0c2a3d;
+  --in-progress: #fcd34d;
+  --in-progress-tint: #35260f;
+  --resolved: #6ee7b7;
+  --resolved-tint: #0f2e22;
+  --closed: #a0a7b8;
+  --closed-tint: #20252f;
+  --priority-low: #a0a7b8;
+  --priority-low-tint: #20252f;
+  --priority-medium: #7dd3fc;
+  --priority-medium-tint: #0c2a3d;
+  --priority-high: #fdba74;
+  --priority-high-tint: #3a210f;
+  --priority-critical: #fda4af;
+  --priority-critical-tint: #3b1520;
+  --danger: #fda4af;
+  --danger-tint: #3b1520;
+  --shadow-card: none;
+  --shadow-hover: 0 6px 18px rgba(0, 0, 0, 0.35);
+  --shadow-button: none;
 }
 
 @keyframes page-in {

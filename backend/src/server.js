@@ -1,7 +1,7 @@
 import 'dotenv/config';
 import { app } from './app.js';
 import { pool } from './db.js';
-import { checkDatabaseConnection, initializeDemoAccounts } from './services/database.service.js';
+import { checkDatabaseConnection } from './services/database.service.js';
 
 const port = Number(process.env.API_PORT || 5000);
 
@@ -10,7 +10,6 @@ async function start() {
     throw new Error('Set JWT_SECRET to a private value with at least 32 characters in .env');
   }
   await checkDatabaseConnection();
-  await initializeDemoAccounts();
   const server = app.listen(port, '0.0.0.0', () => console.log(`FixIt Campus API listening on port ${port}`));
 
   for (const signal of ['SIGINT', 'SIGTERM']) {

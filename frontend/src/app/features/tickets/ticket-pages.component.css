@@ -42,7 +42,7 @@
 .primary-button:disabled { opacity: var(--opacity-disabled); cursor: default; }
 .secondary-button { color: var(--text); background: var(--surface); border-color: var(--border); }
 .secondary-button:hover { color: var(--text); background: var(--surface-muted); }
-.text-button { padding: 8px 12px; color: var(--accent-text); background: transparent; border: 0; border-radius: var(--radius-control); font: inherit; font-weight: var(--font-weight-medium); cursor: pointer; transition: background-color var(--transition-fast); }
+.text-button { padding: 8px 12px; text-decoration: none; color: var(--accent-text); background: transparent; border: 0; border-radius: var(--radius-control); font: inherit; font-weight: var(--font-weight-medium); cursor: pointer; transition: background-color var(--transition-fast); }
 .text-button:hover { background: var(--accent-tint); }
 .danger-button { color: var(--danger); }
 .danger-button:hover { background: var(--danger-tint); }
@@ -57,6 +57,7 @@
 .ticket-form label { margin-top: var(--space-1); font-size: var(--font-size-caption); font-weight: var(--font-weight-medium); }
 .ticket-form button { justify-self: start; margin-top: var(--space-2); }
 .field-error { margin: 0; color: var(--danger); font-size: var(--font-size-small); }
+.field-hint { margin: 0; color: var(--text-tertiary); font-size: var(--font-size-small); }
 .error-message { margin: 0; padding: 12px var(--space-2); border-radius: var(--radius-control); background: var(--danger-tint); color: var(--danger); font-size: var(--font-size-caption); }
 
 /* Kanban */

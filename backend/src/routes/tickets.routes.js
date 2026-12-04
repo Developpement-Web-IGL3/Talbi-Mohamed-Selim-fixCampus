@@ -1,9 +1,8 @@
 import { Router } from 'express';
 import { asyncHandler } from '../middleware/async-handler.js';
-import { requireAuth } from '../middleware/require-auth.js';
+import { requireAuth, requireRole } from '../middleware/require-auth.js';
 import * as controller from '../controllers/tickets.controller.js';
 import { list as listInterventions, createForTicket } from '../controllers/interventions.controller.js';
-import { requireRole } from '../middleware/require-auth.js';
 
 export const ticketRoutes = Router();
 ticketRoutes.use(requireAuth);

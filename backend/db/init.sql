@@ -50,7 +50,7 @@ CREATE INDEX interventions_ticket_id_idx ON interventions(ticket_id);
 INSERT INTO users (name, email, password_hash, role) VALUES
     ('Admin User', 'admin@fixit-campus.test', '$2b$10$VtzQl/dQrE92HZNqG/1uXOIBPKxOmf4a6XWWiXwdxcCVEZndzZee2', 'admin'),
     ('Tech User', 'technician@fixit-campus.test', '$2b$10$VtzQl/dQrE92HZNqG/1uXOIBPKxOmf4a6XWWiXwdxcCVEZndzZee2', 'technician'),
-    ('Member User', 'member@fixit-campus.test', '$2b$10$VtzQl/dQrE92HZNqG/1uXOIBPKxOmf4a6XWWiXwdzZee2', 'member');
+    ('Member User', 'member@fixit-campus.test', '$2b$10$VtzQl/dQrE92HZNqG/1uXOIBPKxOmf4a6XWWiXwdxcCVEZndzZee2', 'member');
 
 INSERT INTO rooms (name, building, floor, equipment_type) VALUES
     ('Room 101', 'Main Building', 1, 'Classroom'),

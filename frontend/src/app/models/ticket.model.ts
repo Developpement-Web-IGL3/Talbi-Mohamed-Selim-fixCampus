@@ -6,8 +6,11 @@ export interface Ticket {
   description: string;
   priority: TicketPriority;
   status: TicketStatus;
-  roomId: number | null;
   createdAt: string;
+  roomId: number | null;
+  roomName: string | null;
   authorId: number;
+  authorName: string;
   technicianId: number | null;
+  technicianName: string | null;
 }
