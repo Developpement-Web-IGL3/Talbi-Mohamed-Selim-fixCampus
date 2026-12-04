@@ -1,5 +1,5 @@
 -- PostgreSQL runs this file when it creates an empty data directory.
--- Seed password_hash values are NULL until authentication is implemented.
+-- Local demo accounts all use the password "CampusDemo123!". Change these outside local development.
 
 CREATE TABLE users (
     id SERIAL PRIMARY KEY,
@@ -47,10 +47,10 @@ CREATE INDEX tickets_author_id_idx ON tickets(author_id);
 CREATE INDEX tickets_technician_id_idx ON tickets(technician_id);
 CREATE INDEX interventions_ticket_id_idx ON interventions(ticket_id);
 
-INSERT INTO users (name, email, role) VALUES
-    ('Admin User', 'admin@fixit-campus.test', 'admin'),
-    ('Tech User', 'technician@fixit-campus.test', 'technician'),
-    ('Member User', 'member@fixit-campus.test', 'member');
+INSERT INTO users (name, email, password_hash, role) VALUES
+    ('Admin User', 'admin@fixit-campus.test', '$2b$10$VtzQl/dQrE92HZNqG/1uXOIBPKxOmf4a6XWWiXwdxcCVEZndzZee2', 'admin'),
+    ('Tech User', 'technician@fixit-campus.test', '$2b$10$VtzQl/dQrE92HZNqG/1uXOIBPKxOmf4a6XWWiXwdxcCVEZndzZee2', 'technician'),
+    ('Member User', 'member@fixit-campus.test', '$2b$10$VtzQl/dQrE92HZNqG/1uXOIBPKxOmf4a6XWWiXwdzZee2', 'member');
 
 INSERT INTO rooms (name, building, floor, equipment_type) VALUES
     ('Room 101', 'Main Building', 1, 'Classroom'),

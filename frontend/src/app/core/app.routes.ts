@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { LoginComponent } from '../features/auth/login.component';
+import { RegisterComponent } from '../features/auth/register.component';
 import { authGuard } from '../features/auth/auth.guard';
 import { roleGuard } from '../features/auth/role.guard';
 import { SectionPlaceholderComponent } from './pages/section-placeholder.component';
@@ -14,6 +15,7 @@ import { AdminDashboardComponent } from '../features/admin/admin-dashboard.compo
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'tickets' },
   { path: 'login', component: LoginComponent },
+  { path: 'register', component: RegisterComponent },
   { path: 'tickets', component: TicketListComponent },
   { path: 'my-tickets', component: TicketListComponent },
   { path: 'tickets/new', component: TicketFormComponent, canActivate: [authGuard] },
