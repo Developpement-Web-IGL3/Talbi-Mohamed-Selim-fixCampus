@@ -1,0 +1,36 @@
+.page { display: grid; gap: var(--space-3); animation: page-in var(--transition-normal) both; }
+.page h1 { margin: 0; font-size: var(--font-size-title); font-weight: var(--font-weight-semibold); line-height: 1.2; }
+.subtitle { margin: var(--space-half) 0 0; color: var(--text-secondary); }
+.page-heading, .action-row, .room-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); flex-wrap: wrap; }
+.page-heading { align-items: flex-end; }
+.back-link { display: inline-flex; align-items: center; gap: 6px; width: fit-content; color: var(--text-secondary); font-size: var(--font-size-caption); font-weight: var(--font-weight-medium); text-decoration: none; }
+.back-link:hover { color: var(--text); }
+.button-icon { flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.room-list { display: grid; gap: var(--space-1); }
+.room-row { padding: 14px var(--space-2); border: var(--border-width) solid var(--border-subtle); border-radius: var(--radius-card); background: var(--surface); box-shadow: var(--shadow-card); transition: border-color var(--transition-fast), box-shadow var(--transition-normal); }
+.room-row:hover { border-color: var(--border); box-shadow: var(--shadow-hover); }
+.room-info { display: flex; align-items: center; gap: var(--space-2); min-width: 0; }
+.room-icon { display: grid; flex: none; place-items: center; width: 40px; height: 40px; border-radius: var(--radius-control); background: var(--accent-tint); color: var(--accent-text); }
+.room-icon .button-icon { width: 20px; height: 20px; }
+.room-row h2 { margin: 0; font-size: var(--font-size-title-small); font-weight: var(--font-weight-semibold); letter-spacing: -0.01em; }
+.room-row p { margin: 2px 0 0; color: var(--text-secondary); font-size: var(--font-size-caption); }
+.action-row { justify-content: flex-end; gap: var(--space-half); font-size: var(--font-size-caption); font-weight: var(--font-weight-medium); }
+.action-row a { padding: 8px 12px; border-radius: var(--radius-control); text-decoration: none; }
+.action-row a:hover { background: var(--accent-tint); }
+
+.room-form { display: grid; gap: 6px; max-width: var(--form-width); padding: var(--space-3); border: var(--border-width) solid var(--border-subtle); border-radius: var(--radius-card); background: var(--surface); box-shadow: var(--shadow-card); }
+.room-form h2 { margin: 0 0 var(--space-1); font-size: var(--font-size-title-small); font-weight: var(--font-weight-semibold); }
+.room-form label { margin-top: var(--space-1); font-size: var(--font-size-caption); font-weight: var(--font-weight-medium); }
+.room-form input { min-height: var(--control-height); padding: 0 12px; color: var(--text); background: var(--surface); border: var(--border-width) solid var(--border); border-radius: var(--radius-control); font: inherit; }
+.room-form input:focus-visible { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--focus-ring-color); }
+.room-form .action-row { justify-content: flex-start; margin-top: var(--space-2); }
+
+.primary-button { display: inline-flex; align-items: center; gap: 6px; min-height: var(--control-height); padding: 0 14px; border: 0; border-radius: var(--radius-control); font: inherit; font-weight: var(--font-weight-medium); cursor: pointer; color: var(--accent-contrast); background: var(--accent); box-shadow: var(--shadow-button); transition: background-color var(--transition-fast); }
+.primary-button:hover { background: var(--accent-hover); }
+.text-button { padding: 8px 12px; color: var(--accent-text); background: transparent; border: 0; border-radius: var(--radius-control); font: inherit; font-size: var(--font-size-caption); font-weight: var(--font-weight-medium); cursor: pointer; transition: background-color var(--transition-fast); }
+.text-button:hover { background: var(--accent-tint); }
+.danger-button { color: var(--danger); }
+.danger-button:hover { background: var(--danger-tint); }
+.quiet-message { margin: 0; padding: var(--space-5) var(--space-3); border: var(--border-width) dashed var(--border); border-radius: var(--radius-card); color: var(--text-secondary); text-align: center; }
+.error-message { margin: 0; padding: 12px var(--space-2); border-radius: var(--radius-control); background: var(--danger-tint); color: var(--danger); font-size: var(--font-size-caption); }

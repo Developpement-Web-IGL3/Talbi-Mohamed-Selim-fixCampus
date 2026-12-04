@@ -1,0 +1,25 @@
+<section class="page">
+  <div class="page-heading">
+    <div>
+      <h1>{{ mine ? 'My tickets' : 'Tickets' }}</h1>
+      <p class="subtitle">{{ mine ? 'Issues you have reported' : 'Everything reported across the campus' }}</p>
+    </div>
+    <a class="primary-button" routerLink="/tickets/new">
+      <svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+      Create a ticket
+    </a>
+  </div>
+
+  <div class="summary" aria-label="Tickets by status">
+    <div class="summary-tile" data-status="open"><span class="summary-label">Open</span><strong>{{ store.openCount() }}</strong></div>
+    <div class="summary-tile" data-status="in_progress"><span class="summary-label">In progress</span><strong>{{ store.inProgressCount() }}</strong></div>
+    <div class="summary-tile" data-status="resolved"><span class="summary-label">Resolved</span><strong>{{ store.resolvedCount() }}</strong></div>
+    <div class="summary-tile" data-status="closed"><span class="summary-label">Closed</span><strong>{{ store.closedCount() }}</strong></div>
+  </div>
+
+  @if (!mine) { <app-ticket-filter [rooms]="rooms" (filtersChanged)="filter($event)" /> }
+  @if (store.error(); as error) { <p class="error-message" role="alert">{{ error }}</p> }
+  @if (store.loading()) { <p class="quiet-message">Loading tickets…</p> }
+  @else if (store.tickets().length === 0) { <div class="empty-state"><p>No tickets to show.</p><a routerLink="/tickets/new">Create a ticket</a></div> }
+  @else { <div class="ticket-list">@for (ticket of store.tickets(); track ticket.id) { <app-ticket-card [ticket]="ticket" (selected)="open($event.id)" /> }</div> }
+</section>

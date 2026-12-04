@@ -1,0 +1,9 @@
+<section class="page form-page"><a class="back-link" routerLink="/tickets"><svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>All tickets</a><h1>{{ ticketId ? 'Edit ticket' : 'Create a ticket' }}</h1>
+  @if (error) { <p class="error-message" role="alert">{{ error }}</p> }
+  <form class="ticket-form" [formGroup]="form" (ngSubmit)="submit()">
+    <label for="title">Title</label><input id="title" formControlName="title" autocomplete="off" />@if (form.controls.title.touched && form.controls.title.invalid) { <p class="field-error">Enter a title.</p> }
+    <label for="description">Description</label><textarea id="description" formControlName="description" rows="5"></textarea>@if (form.controls.description.touched && form.controls.description.invalid) { <p class="field-error">Enter a description.</p> }@if (form.touched && form.errors?.['criticalDescription']) { <p class="field-error">Critical tickets need at least 30 characters in the description.</p> }
+    <label for="priority">Priority</label><select id="priority" formControlName="priority"><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option><option value="critical">Critical</option></select>
+    <label for="room">Room</label><select id="room" formControlName="roomId"><option [ngValue]="null">No room</option>@for (room of rooms; track room.id) { <option [ngValue]="room.id">{{ room.name }} · {{ room.building }}</option> }</select>
+    <button class="primary-button" type="submit" [disabled]="saving">{{ saving ? 'Saving…' : 'Save ticket' }}</button>
+  </form></section>

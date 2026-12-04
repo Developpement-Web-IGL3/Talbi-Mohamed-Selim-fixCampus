@@ -1,0 +1,107 @@
+:host {
+  display: block;
+  width: min(100%, var(--login-width));
+  margin: 14vh auto var(--space-4);
+  padding: 0 var(--space-2);
+  animation: page-in var(--transition-normal) both;
+}
+
+.login-panel {
+  padding: var(--space-4);
+  border: var(--border-width) solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-hover);
+}
+
+.login-mark {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: var(--space-2);
+  border-radius: 12px;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  box-shadow: var(--shadow-button);
+}
+
+h1 {
+  margin: 0;
+  font-size: var(--font-size-title);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.2;
+}
+
+.login-description {
+  margin: var(--space-half) 0 var(--space-4);
+  color: var(--text-secondary);
+}
+
+form {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+label {
+  color: var(--text);
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-medium);
+}
+
+input {
+  width: 100%;
+  height: var(--control-height);
+  padding: 0 12px;
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+input:hover {
+  border-color: var(--text-tertiary);
+}
+
+input:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--focus-ring-color);
+}
+
+.field-error {
+  margin: 0;
+  color: var(--danger);
+  font-size: var(--font-size-small);
+}
+
+.primary-button {
+  min-height: 42px;
+  margin-top: var(--space-1);
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font: inherit;
+  font-weight: var(--font-weight-medium);
+  box-shadow: var(--shadow-button);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), opacity var(--transition-fast);
+}
+
+.primary-button:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.primary-button:disabled {
+  cursor: wait;
+  opacity: var(--opacity-disabled);
+}

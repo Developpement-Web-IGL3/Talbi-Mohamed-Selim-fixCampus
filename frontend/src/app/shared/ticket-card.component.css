@@ -1,0 +1,115 @@
+:host {
+  display: block;
+  container-type: inline-size;
+}
+
+.ticket-card {
+  position: relative;
+  overflow: hidden;
+  border: var(--border-width) solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-normal), transform var(--transition-normal);
+}
+
+/* Priority accent on the left edge */
+.ticket-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: var(--priority-low);
+  opacity: 0.45;
+}
+
+.ticket-card[data-priority="medium"]::before { background: var(--priority-medium); opacity: 0.8; }
+.ticket-card[data-priority="high"]::before { background: var(--priority-high); opacity: 1; }
+.ticket-card[data-priority="critical"]::before { background: var(--priority-critical); opacity: 1; }
+
+.ticket-card:hover {
+  border-color: var(--border);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-1px);
+}
+
+.ticket-card__action {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-1) var(--space-2);
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  border-radius: var(--radius-card);
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+
+.ticket-card__action:focus-visible {
+  outline: var(--focus-ring-width) solid var(--accent);
+  outline-offset: calc(var(--focus-ring-offset) * -1);
+}
+
+.ticket-card__heading {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ticket-card__meta {
+  display: flex;
+  align-items: center;
+  color: var(--text-tertiary);
+  font-size: var(--font-size-small);
+  white-space: nowrap;
+}
+
+.ticket-card__id {
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--font-weight-medium);
+}
+
+.ticket-card__time::before {
+  content: "·";
+  margin: 0 6px;
+}
+
+.ticket-card__title {
+  overflow-wrap: anywhere;
+  font-size: var(--font-size-title-small);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: -0.01em;
+}
+
+.ticket-card__description {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  color: var(--text-secondary);
+  font-size: var(--font-size-caption);
+}
+
+.ticket-card__badges {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Narrow cards (kanban columns, phones): badges go under the text */
+@container (max-width: 440px) {
+  .ticket-card__action {
+    grid-template-columns: 1fr;
+    padding: 14px var(--space-2);
+  }
+
+  .ticket-card__badges {
+    justify-content: flex-start;
+  }
+}

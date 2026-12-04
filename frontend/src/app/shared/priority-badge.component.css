@@ -1,0 +1,15 @@
+.priority-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--badge-height);
+  padding: 0 10px;
+  border-radius: var(--radius-badge);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+}
+
+.priority-badge--low { background: var(--priority-low-tint); color: var(--priority-low); }
+.priority-badge--medium { background: var(--priority-medium-tint); color: var(--priority-medium); }
+.priority-badge--high { background: var(--priority-high-tint); color: var(--priority-high); }
+.priority-badge--critical { background: var(--priority-critical-tint); color: var(--priority-critical); }

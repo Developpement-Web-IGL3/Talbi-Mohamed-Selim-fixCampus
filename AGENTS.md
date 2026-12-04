@@ -32,44 +32,23 @@ frontend/, backend/, docs/, rapport/, presentation/, docker-compose.yml, .env.ex
 
 ## Design Philosophy
 
-Ce projet suit une esthétique inspirée d'Apple.
+Le design est moderne, leger et aere, dans l'esprit des dashboards produit actuels (Linear, Vercel). La source de verite est docs/design-system.md : le lire avant toute modification de l'interface.
 
 ### UI Principles
-- Minimaliste et élégante
-- Beaucoup d'espace blanc
-- Hiérarchie visuelle claire
-- Interface premium
-- Lisibilité maximale
-- Pas de surcharge visuelle
+- Barre laterale claire avec icones sur desktop, barre d'onglets en bas sur mobile
+- Une seule couleur d'accent (indigo), badges de statut en pastilles discretes
+- Coins arrondis (10px controles, 14px cartes), bordures fines, ombres tres legeres
+- Details soignes : avatar, tuiles de resume, barre de priorite, micro-animations courtes
 
-### Typography
-- SF Pro Display pour les titres
-- SF Pro Text ou Inter pour le contenu
-- Font weights: 400, 500, 600
-
-### Colors
-- #FFFFFF
-- #F5F5F7
-- #1D1D1F
-- #6E6E73
-
-### Components
-- Coins arrondis entre 12px et 20px
-- Ombres très légères
-- Animations fluides et subtiles
-- Design mobile-first
+### Rules
+- Toutes les couleurs, tailles et espacements viennent des variables CSS de frontend/src/styles.css, jamais de valeurs en dur dans les composants
+- Pas de librairie UI (Material, Bootstrap), CSS simple et icones SVG integrees
+- Mobile-first, clavier et focus visibles, contraste AA, mode sombre supporte
 
 ### Avoid
-- Style Bootstrap
-- Dashboards SaaS génériques
-- Couleurs fluo
-- Ombres lourdes
-- Trop de cartes
-- Trop de boutons
-
-### Frontend Requirement
-Chaque composant doit sembler conçu par Apple :
-clean, minimal, premium et cohérent.
+- Degrades, effets glow, emojis, illustrations
+- Ombres lourdes, animations decoratives
+- Textes marketing ou contenu factice
 
 ## Working rule
 Before coding a feature: state the plan in a few lines, create the feature/... branch, code, test, then propose the commit.

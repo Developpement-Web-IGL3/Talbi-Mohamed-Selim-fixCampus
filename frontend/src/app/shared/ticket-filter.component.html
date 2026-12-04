@@ -1,0 +1,33 @@
+<div class="ticket-filter" aria-label="Filter tickets">
+  <label>
+    <span>Status</span>
+    <select [value]="statusValue" (change)="updateStatus($any($event.target).value)">
+      <option value="">All statuses</option>
+      <option value="open">Open</option>
+      <option value="in_progress">In progress</option>
+      <option value="resolved">Resolved</option>
+      <option value="closed">Closed</option>
+    </select>
+  </label>
+
+  <label>
+    <span>Priority</span>
+    <select [value]="priorityValue" (change)="updatePriority($any($event.target).value)">
+      <option value="">All priorities</option>
+      <option value="low">Low</option>
+      <option value="medium">Medium</option>
+      <option value="high">High</option>
+      <option value="critical">Critical</option>
+    </select>
+  </label>
+
+  <label>
+    <span>Room</span>
+    <select [value]="roomValue" (change)="updateRoom($any($event.target).value)">
+      <option value="">All rooms</option>
+      @for (room of rooms; track room.id) {
+        <option [value]="room.id">{{ room.name }}</option>
+      }
+    </select>
+  </label>
+</div>
